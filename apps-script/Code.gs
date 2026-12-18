@@ -8,7 +8,7 @@
  * See README.md in this directory for the full one-time setup.
  */
 
-var SHEET_ID = '1ppWy8VkemIYQHFns_IKIp-15g_tuOXhvEf5LY8_nbW0';
+var SHEET_ID = 'PASTE_SHEET_ID_HERE';
 var SHEET_NAME = 'Enquiries';
 
 // Who is told about each new enquiry. Replies go straight to the sender

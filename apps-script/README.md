@@ -7,102 +7,101 @@ enquiry it:
 2. emails `NOTIFICATION_RECIPIENTS` (info@cc-int.eu), with Reply-To set to the sender,
 3. sends the sender a short confirmation email (`SEND_CONFIRMATION`).
 
-It has its own Sheet, Apps Script project, GCP project, deployment (`/exec`
-URL) and GitHub secrets.
+## How it is set up
 
-## Accounts
+- **One account: info@cc-int.eu.** The same account owns the Google Sheet
+  ("CCI Website Enquiries") and the Apps Script project ("CCI contact form"),
+  and the web app executes as it. Confirmation emails therefore come from
+  info@cc-int.eu.
+- **No separate Cloud Console project.** The script uses its default one.
+- **Deployed by hand, without clasp.** The code lives in the Apps Script
+  editor at [script.google.com](https://script.google.com) (signed in as
+  info@cc-int.eu). This directory holds a copy of it for reference and review.
+- **The website** sends enquiries to the web app's `/exec` URL, set in
+  `src/config.json` → `appsScriptUrl`. If that value is empty, the form opens
+  the visitor's email application instead.
 
-- **Owner account**: builds and maintains the backend. It owns the GCP project
-  and the Apps Script project.
-- **Execution account: info@cc-int.eu.** The web app runs as this account, so
-  the confirmation emails come from info@cc-int.eu, and the Sheet stays in
-  CCI's own Google Drive. It needs Editor access to the Apps Script project.
+This repository is public. The Sheet ID, the script ID and any credentials are
+therefore not stored here:
 
-cc-int.eu mail is hosted on Google Workspace. First check that info@cc-int.eu
-is a real Workspace **user** you can sign in as, not just an alias or a group.
-If it isn't, use a CCI account that you can sign in as, add info@cc-int.eu to it as a verified
-Gmail "Send mail as" address, and ask for the `from:` option to be added to
-`notifySubmitter_`.
+- `Code.gs` keeps the placeholder `PASTE_SHEET_ID_HERE`, and only the copy in
+  the Apps Script editor contains the real ID.
+- `.clasp.json` keeps `PASTE_SCRIPT_ID_HERE`.
 
-The owner and execution account can be the same account if you prefer.
+The `/exec` URL is public anyway, because the website calls it from the browser.
 
-## One-time setup
+## Updating the form code
 
-### 1. Create the Google Sheet (as info@cc-int.eu)
+1. Edit `Code.gs` (and `appsscript.json` if needed) here, then commit the
+   change so the repository stays the reference copy.
+2. Sign in to [script.google.com](https://script.google.com) as
+   info@cc-int.eu and open **CCI contact form**.
+3. Paste the new `Code.gs` over the old one, **but keep the existing
+   `var SHEET_ID = '…';` line from the editor**, then save (⌘S / Ctrl+S).
+   Do the same for `appsscript.json` if it changed (Project Settings →
+   Show "appsscript.json" manifest file in editor).
+4. If you added a permission (a new scope in `appsscript.json`, or a new
+   Google service in the code), run `debugAuthorize` from the function
+   dropdown and approve the prompt.
+5. **Deploy → Manage deployments → ✏️ Edit** the existing web app deployment,
+   set **Version: New version**, and click **Deploy**.
+   Editing the existing deployment keeps the same `/exec` URL. **Deploy → New
+   deployment** would create a new URL, and you would then have to update
+   `src/config.json`.
+6. Test (see below).
 
-1. Create a new Google Sheet named "CCI Website Enquiries".
-2. Copy its ID from the URL: `https://docs.google.com/spreadsheets/d/<SHEET_ID>/edit`.
-3. Paste it into `Code.gs` in place of `PASTE_SHEET_ID_HERE`.
+Saving in the editor does **not** change the live form. Only a new deployment
+version does.
 
-You don't need to add the header row yourself. Step 3 does it.
+## Changing other settings
 
-### 2. Create the GCP and Apps Script projects (as the owner account)
+- **Who receives enquiries:** `NOTIFICATION_RECIPIENTS` in `Code.gs`.
+- **Confirmation email wording or on/off:** `confirmationBody_`,
+  `CONFIRMATION_SUBJECT` and `SEND_CONFIRMATION` in `Code.gs`.
+- **Moving to a different Sheet:** change `SHEET_ID` in the editor, then run
+  `initHeaders` to create the `Enquiries` tab with its header row.
 
-1. In [Cloud Console](https://console.cloud.google.com), create a new project
-   (e.g. "cci-website-contact") and note its **Project Number**.
-2. At [script.google.com](https://script.google.com), create a new project,
-   named e.g. "CCI contact form".
-3. Replace the default `Code.gs` with this directory's `Code.gs`, including the Sheet ID.
-4. **Project Settings → Show "appsscript.json" manifest file**, then replace its
-   contents with this directory's `appsscript.json`.
-5. **Project Settings → Google Cloud Platform (GCP) Project → Change project**,
-   and paste the Project Number from step 1.
-6. Copy **Project Settings → Script ID** into `.clasp.json` here, in place of
-   `PASTE_SCRIPT_ID_HERE`.
-7. **Share** the Apps Script project with info@cc-int.eu as **Editor**.
+Each of these changes needs a new deployment version (step 5 above).
 
-### 3. Authorise (as info@cc-int.eu)
+## Testing
 
-Open the shared project, choose `initHeaders` in the function dropdown, and
-click **Run**. Accept the consent screen. This creates the `Enquiries` tab
-and its header row.
-
-Then run `debugAuthorize`. The log should end with
-`debugAuthorize: all checks passed`, and info@cc-int.eu should receive two
-test emails.
-
-### 4. Deploy as a web app (as info@cc-int.eu)
-
-1. **Deploy → New deployment → Web app**.
-2. Execute as: **Me (info@cc-int.eu)**. Check that it shows info@ and not the owner account.
-3. Who has access: **Anyone**.
-4. Deploy, and copy the web app URL, which ends in `/exec`.
-
-### 5. Connect the website
-
-Paste the `/exec` URL into `src/config.json` → `appsScriptUrl`, then commit
-and push. Until this is set, the form opens the visitor's email application
-instead.
-
-### 6. Test
-
-On the live site (or `npm run dev`):
+On the live site, or locally with `npm run dev`:
 
 - Submit with the name **test**. A row appears in the Sheet, and no emails are sent.
 - Submit with a real name and your own address. Check the row, the
   notification at info@cc-int.eu (Reply-To should be your address) and the
   confirmation email.
 
-## Automatic deploys (optional)
+Run logs are under **Executions** in the Apps Script editor.
 
-`.github/workflows/deploy-apps-script.yml` pushes and redeploys the script
-whenever `apps-script/**` changes on `master`. It keeps the same `/exec` URL. One-time setup:
+## Rebuilding from scratch
 
-1. As **info@cc-int.eu** (use an incognito window if you're signed in to other Google accounts):
-   `npm install -g @google/clasp@3.3.0 && clasp login`.
-   Clasp also requires the Apps Script API to be turned on for that account at
+1. As info@cc-int.eu, create a Google Sheet and copy its ID from the URL
+   (`https://docs.google.com/spreadsheets/d/<SHEET_ID>/edit`).
+2. Create a new Apps Script project, paste in `Code.gs` with the Sheet ID,
+   and replace the manifest with `appsscript.json`.
+3. Run `initHeaders`, then `debugAuthorize`, and approve the prompts.
+4. **Deploy → New deployment → Web app**, with Execute as **Me** and access for
+   **Anyone**. If only "Anyone within cc-int.eu" is offered, a Workspace admin
+   has to allow external access.
+5. Put the new `/exec` URL in `src/config.json` → `appsScriptUrl`, then commit and push.
+
+## Automatic deploys (not used)
+
+`.github/workflows/deploy-apps-script.yml` could push and redeploy the script
+with clasp. It is **not set up** for this site. While `.clasp.json` and
+`Code.gs` contain placeholders, the workflow skips with a notice. To enable it
+later:
+
+1. Turn on the Apps Script API for info@cc-int.eu at
    <https://script.google.com/home/usersettings>.
-2. Copy the full contents of `~/.clasprc.json` into a GitHub repository secret named
-   **`CLASP_CREDENTIALS`** (Settings → Secrets and variables → Actions).
-   Treat it like a password and never commit it.
-3. Run `cd apps-script && clasp deployments`, then save the web app deployment's
-   ID as a secret named **`CLASP_DEPLOYMENT_ID`**.
-
-The workflow skips the deploy (with a notice) while `.clasp.json` or `Code.gs` still contain
-placeholders.
-
-If a change adds a new scope to `appsscript.json`, run `debugAuthorize` again
-as info@cc-int.eu after it deploys.
+2. Run `npm install -g @google/clasp@3.3.0 && clasp login` as info@cc-int.eu.
+3. Add these as GitHub Actions **secrets**, never as files in the repository:
+   - `CLASP_CREDENTIALS`: the contents of `~/.clasprc.json`;
+   - `CLASP_DEPLOYMENT_ID`: from Deploy → Manage deployments.
+4. The workflow currently reads the script ID and Sheet ID from the committed
+   files. To keep them out of the public repository, change it to inject both
+   from secrets at build time before you remove the placeholders.
 
 ## Why the request is `text/plain`
 

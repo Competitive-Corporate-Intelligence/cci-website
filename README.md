@@ -37,9 +37,10 @@ to `master`. One-time setup in the GitHub repository:
 
 The form posts to a Google Apps Script web app (`apps-script/`), which saves
 each enquiry to a Google Sheet, emails info@cc-int.eu and sends the person a
-confirmation. Setup steps: `apps-script/README.md`. Until `appsScriptUrl` in
-`src/config.json` is set, "Send enquiry" opens the visitor's email application
-instead.
+confirmation. The script is maintained by hand in the Apps Script editor
+(signed in as info@cc-int.eu), not deployed from this repo. For how to update
+it, see `apps-script/README.md`. If `appsScriptUrl` in `src/config.json` is
+empty, the form falls back to opening the visitor's email application.
 
 ## Privacy notice
 
