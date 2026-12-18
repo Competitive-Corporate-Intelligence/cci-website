@@ -111,8 +111,18 @@ const endpoint = config.appsScriptUrl;
             </p>
           </div>
 
-          <div id="form-status" role="status" aria-live="polite" class="hidden border px-5 py-4 text-[0.9375rem]"></div>
+          <div id="form-status" role="status" aria-live="polite" tabindex="-1" class="hidden border px-5 py-4 text-[0.9375rem]"></div>
         </form>
+
+        <!-- Replaces the form after a successful online submission. -->
+        <div id="form-success" class="mt-8 hidden scroll-mt-36 border border-emerald-300 bg-emerald-50 px-6 py-6 text-emerald-900" tabindex="-1">
+          <p class="text-lg font-semibold">Thank you. Your enquiry has been sent.</p>
+          <p class="mt-2 leading-relaxed">
+            CCI will reply to <strong id="form-success-email"></strong>. We have also sent a short confirmation to that address. If it does not
+            arrive within a few minutes, please check your spam folder.
+          </p>
+          <button type="button" id="form-again" class="btn-outline mt-5">Send another enquiry</button>
+        </div>
       </div>
     </section>
   </div>
@@ -134,8 +144,27 @@ const endpoint = config.appsScriptUrl;
     status.className =
       'border px-5 py-4 text-[0.9375rem] ' +
       (kind === 'ok' ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-red-300 bg-red-50 text-red-900');
-    status.focus?.();
+    status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
+
+  const success = document.getElementById('form-success');
+  const successEmail = document.getElementById('form-success-email');
+
+  function showSuccess(address: string) {
+    if (!form || !success) return;
+    if (successEmail) successEmail.textContent = address;
+    form.classList.add('hidden');
+    success.classList.remove('hidden');
+    success.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    success.focus({ preventScroll: true });
+  }
+
+  document.getElementById('form-again')?.addEventListener('click', () => {
+    success?.classList.add('hidden');
+    status?.classList.add('hidden');
+    form?.classList.remove('hidden');
+    document.getElementById('cf-name')?.focus();
+  });
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -163,7 +192,13 @@ const endpoint = config.appsScriptUrl;
     }
 
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    if (button) button.disabled = true;
+    const label = button?.textContent ?? '';
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Sending…';
+    }
+    form.setAttribute('aria-busy', 'true');
+    status?.classList.add('hidden');
     try {
       // Simple request (text/plain, no custom headers) so the browser sends no
       // CORS preflight, which Apps Script cannot answer.
@@ -183,11 +218,15 @@ const endpoint = config.appsScriptUrl;
       const result = await res.json();
       if (!result.ok) throw new Error(result.error || 'not saved');
       form.reset();
-      show('ok', 'Thank you. Your enquiry has been sent. CCI will reply to the email address you provided.');
+      showSuccess(from);
     } catch {
-      show('error', `Your enquiry could not be sent. Please try again or write to ${email}.`);
+      show('error', `Your enquiry could not be sent. Please try again or write to ${email}. Your text is still in the form.`);
     } finally {
-      if (button) button.disabled = false;
+      form.removeAttribute('aria-busy');
+      if (button) {
+        button.disabled = false;
+        button.textContent = label;
+      }
     }
   });
 </script>
