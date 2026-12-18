@@ -21,36 +21,56 @@ const isActive = (href: string) =>
       <img src="/logo.png" alt="CCI – Competitive Corporate Intelligence" width="295" height="70" class="h-10 w-auto sm:h-11" />
     </a>
 
-    <!-- Desktop navigation -->
+    <!-- Desktop navigation. Submenus follow the disclosure pattern: a separate
+         toggle button (aria-expanded / aria-controls); Escape closes and returns
+         focus to the button. Keyboard focus alone never opens a submenu. -->
     <nav aria-label="Main" class="hidden lg:block">
       <ul class="flex items-center gap-1 text-[0.9375rem]">
-        {nav.map((item) => (
-          <li class={item.children ? 'group relative' : ''}>
+        {nav.map((item, i) => (
+          <li class={item.children ? 'has-submenu relative flex items-center' : ''}>
             <a
               href={item.href}
               class:list={[
-                'flex items-center gap-1 rounded-sm px-3 py-2 font-medium transition-colors hover:text-accent-dark',
+                'block rounded-sm py-2 font-medium transition-colors hover:text-accent-dark',
+                item.children ? 'pl-3 pr-1' : 'px-3',
                 isActive(item.href) ? 'text-accent-dark' : 'text-ink-800',
               ]}
               aria-current={isActive(item.href) ? 'page' : undefined}
             >
               {item.label}
-              {item.children && (
-                <svg class="h-3.5 w-3.5 opacity-60" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" />
-                </svg>
-              )}
             </a>
             {item.children && (
-              <ul class="invisible absolute left-0 top-full w-72 translate-y-1 border border-line bg-white py-2 opacity-0 shadow-lg transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                {item.children.map((child) => (
-                  <li>
-                    <a href={child.href} class="block px-4 py-2 text-sm text-ink-700 hover:bg-paper hover:text-accent-dark">
-                      {child.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <>
+                <button
+                  type="button"
+                  class="submenu-toggle mr-1 flex h-7 w-7 items-center justify-center rounded-sm text-ink-800 hover:bg-paper hover:text-accent-dark"
+                  aria-expanded="false"
+                  aria-controls={`submenu-${i}`}
+                >
+                  <span class="sr-only">{item.label} submenu</span>
+                  <svg class="h-3.5 w-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" />
+                  </svg>
+                </button>
+                <ul id={`submenu-${i}`} hidden class="submenu absolute left-0 top-full w-80 border border-line bg-white py-2 shadow-lg">
+                  {item.children.map((child) => (
+                    <li>
+                      <a href={child.href} class="block px-4 py-2 text-sm text-ink-700 hover:bg-paper hover:text-accent-dark">{child.label}</a>
+                      {child.children && (
+                        <ul>
+                          {child.children.map((g) => (
+                            <li>
+                              <a href={g.href} class="flex gap-2 py-2 pl-8 pr-4 text-sm text-ink-700 hover:bg-paper hover:text-accent-dark">
+                                <span aria-hidden="true" class="text-ink-600">↳</span>{g.label}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
           </li>
         ))}
@@ -63,7 +83,7 @@ const isActive = (href: string) =>
         <svg class="icon-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         <svg class="icon-close hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </summary>
-      <nav aria-label="Main (mobile)" class="absolute inset-x-0 top-full max-h-[calc(100vh-7rem)] overflow-y-auto border-b border-line bg-white shadow-lg">
+      <nav aria-label="Main (mobile)" class="absolute inset-x-0 top-full max-h-[calc(100dvh-9rem)] overflow-y-auto border-b border-line bg-white shadow-lg">
         <ul class="container-page divide-y divide-line py-2">
           {nav.map((item) => (
             <li class="py-1">
@@ -73,7 +93,16 @@ const isActive = (href: string) =>
               {item.children && (
                 <ul class="mb-2 ml-3 border-l border-line pl-4">
                   {item.children.map((child) => (
-                    <li><a href={child.href} class="block py-1.5 text-sm text-ink-600">{child.label}</a></li>
+                    <li>
+                      <a href={child.href} class="block py-1.5 text-sm text-ink-600">{child.label}</a>
+                      {child.children && (
+                        <ul class="ml-3 border-l border-line pl-4">
+                          {child.children.map((g) => (
+                            <li><a href={g.href} class="block py-1.5 text-sm text-ink-600">{g.label}</a></li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
                   ))}
                 </ul>
               )}
@@ -95,5 +124,56 @@ const isActive = (href: string) =>
   // Close the mobile menu after following an in-page link.
   document.querySelectorAll<HTMLDetailsElement>('.mobile-nav').forEach((menu) => {
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.removeAttribute('open')));
+  });
+
+  // Desktop submenus (disclosure pattern).
+  document.querySelectorAll<HTMLLIElement>('.has-submenu').forEach((item) => {
+    const button = item.querySelector<HTMLButtonElement>('.submenu-toggle');
+    const menu = item.querySelector<HTMLUListElement>('.submenu');
+    if (!button || !menu) return;
+    const icon = button.querySelector('svg');
+
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      icon?.classList.toggle('rotate-180', open);
+    };
+
+    button.addEventListener('click', () => setOpen(menu.hidden));
+
+    // Mouse users can still open it by hovering.
+    const canHover = window.matchMedia('(hover: hover)').matches;
+    if (canHover) {
+      item.addEventListener('mouseenter', () => setOpen(true));
+      item.addEventListener('mouseleave', () => setOpen(false));
+    }
+
+    // Escape closes and returns focus to the toggle (without reopening).
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        e.preventDefault();
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    // Close when focus leaves the menu item, or on a click elsewhere.
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node | null)) setOpen(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!item.contains(e.target as Node)) setOpen(false);
+    });
+  });
+
+  // Escape also dismisses a hover-opened submenu when focus is elsewhere.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll<HTMLUListElement>('.submenu:not([hidden])').forEach((menu) => {
+      menu.hidden = true;
+      const button = menu.parentElement?.querySelector<HTMLButtonElement>('.submenu-toggle');
+      button?.setAttribute('aria-expanded', 'false');
+      button?.querySelector('svg')?.classList.remove('rotate-180');
+    });
   });
 </script>

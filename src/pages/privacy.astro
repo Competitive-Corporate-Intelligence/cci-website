@@ -20,7 +20,7 @@ const { street, postcode, city, country } = config.address;
  
   noindex={draft}
 >
-  <PageHero slot="hero" eyebrow="Legal" title="Privacy notice" aiNotice={false} />
+  <PageHero slot="hero" eyebrow="Legal" title="Privacy notice" />
 
   <div class="container-page py-16 sm:py-20">
     {draft && (
@@ -89,7 +89,7 @@ const { street, postcode, city, country } = config.address;
           Subject to applicable law, you may request access to, correction or deletion of your personal information, restriction of its
           processing, or object to its processing. To do so, contact <a href={`mailto:${config.email}`} class="link">{config.email}</a>. You
           may also lodge a complaint with the Bulgarian Commission for Personal Data Protection (<a
-            href="https://www.cpdp.bg/"
+            href="https://cpdp.bg/"
             class="link"
             rel="noopener external">cpdp.bg</a
           >) or the supervisory authority where you live.

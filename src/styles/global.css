@@ -5,7 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6.5rem;
+    scroll-padding-top: 8.5rem;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -22,6 +22,10 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
     outline-style: solid;
+  }
+  .bg-ink-900 :focus-visible,
+  footer :focus-visible {
+    @apply outline-accent-light;
   }
   ::selection {
     @apply bg-accent-light/40;

@@ -3,10 +3,8 @@ interface Props {
   eyebrow?: string;
   title: string;
   size?: 'large' | 'default';
-  /** One-line AI transparency notice under the heading (content pages). */
-  aiNotice?: boolean;
 }
-const { eyebrow, title, size = 'default', aiNotice = true } = Astro.props;
+const { eyebrow, title, size = 'default' } = Astro.props;
 ---
 
 <section class="relative overflow-hidden bg-ink-900 text-white">
@@ -31,12 +29,6 @@ const { eyebrow, title, size = 'default', aiNotice = true } = Astro.props;
     >
       {title}
     </h1>
-    {aiNotice && (
-      <p class="mt-3 text-xs text-white/55 sm:text-sm">
-        This page includes text generated or edited using ChatGPT, an artificial intelligence system developed by OpenAI.
-        <a href="/legal-notice.html#ai-disclosure" class="text-accent-light underline underline-offset-2 hover:text-white">Read our AI disclosure</a>
-      </p>
-    )}
     <div class="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-white/80">
       <slot />
     </div>

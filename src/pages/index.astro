@@ -3,23 +3,25 @@ import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import { services } from '../data/nav';
 
-const serviceSummaries = [
-  { ...services[0], text: 'Investigative due diligence examines companies, individuals and prospective business partners.' },
-  { ...services[1], text: 'Competitive intelligence assesses competitors, market conditions and commercial relationships.' },
-  { ...services[2], text: 'Litigation support provides research and investigative assistance for disputes and legal proceedings.' },
-  { ...services[3], text: "Organisational intelligence audit examines the effectiveness of an organisation's intelligence function." },
-  { ...services[4], text: 'Cyber intelligence investigates digital threats and suspected wrongdoing, including AI-enabled fraud and impersonation.' },
+// Each card: linked heading, then one practical example of a client question.
+const examples = [
+  'Who owns the proposed partner, and do independent records support its claims?',
+  'Which local relationships and interests could affect a negotiation or market entry?',
+  'Who are the relevant parties and witnesses, and which accounts does the evidence support?',
+  'Do managers receive the information they need, and where does oversight fall short?',
+  'Who is behind a suspicious approach, and does the claimed identity withstand independent checks?',
 ];
+const cards = services.map((s, i) => ({ ...s, example: examples[i] }));
 ---
 
 <Layout
   title="CCI: Corporate intelligence and due diligence"
   description="Corporate intelligence and due diligence in Eastern Europe, with a principal focus on Swiss banking institutions. Based in Varna, Bulgaria."
 >
-  <PageHero slot="hero" size="large" eyebrow="Zurich 2009 · Eastern Europe since 2012" title="Corporate intelligence and due diligence in Eastern Europe">
+  <PageHero slot="hero" size="large" title="Corporate intelligence and due diligence in Eastern Europe">
     <p>
-      CCI – Competitive Corporate Intelligence Ltd. provides corporate intelligence and investigative due diligence, with a principal
-      focus on assignments for Swiss banking institutions in Eastern Europe.
+      CCI investigates companies, individuals and business relationships in Eastern Europe. We work primarily for Swiss banks. Our
+      reports distinguish verified facts from allegations and explain what remains unresolved.
     </p>
     <Fragment slot="actions">
       <a href="/Contact.html" class="btn-primary">Discuss an assignment</a>
@@ -30,71 +32,54 @@ const serviceSummaries = [
   <!-- Intro -->
   <section class="container-page grid gap-10 py-16 sm:py-20 lg:grid-cols-12">
     <div class="lg:col-span-5">
-      <p class="eyebrow">Who we are</p>
-      <h2 class="section-title mt-3">Based in Varna, Bulgaria</h2>
+      <h2 class="section-title">Due diligence for banking and business decisions</h2>
     </div>
     <div class="body-copy lg:col-span-7">
       <p>
-        Founded in Zurich in 2009, CCI was incorporated in Eastern Europe in 2012 and has operated in the region since. Based in Varna,
-        Bulgaria, we help clients examine the people, companies and business relationships behind commercial decisions.
+        Based in Varna, Bulgaria, we help clients examine the people, companies and business relationships behind commercial decisions.
+        Our work combines research, human-source enquiries and digital investigation with an understanding of the local business
+        environment.
       </p>
-      <p><a href="/about.html" class="link">About CCI</a></p>
-    </div>
-  </section>
-
-  <!-- Due diligence -->
-  <section class="border-y border-line bg-paper">
-    <div class="container-page grid gap-10 py-16 sm:py-20 lg:grid-cols-12">
-      <div class="lg:col-span-5">
-        <p class="eyebrow">Our focus</p>
-        <h2 class="section-title mt-3">Due diligence for banking and business decisions</h2>
-      </div>
-      <div class="body-copy lg:col-span-7">
-        <p>
-          We assess business backgrounds, reputations and potential risks surrounding transactions and commercial relationships. Our work
-          combines research, human-source enquiries and digital investigation with an understanding of the local business environment.
-        </p>
-        <p>
-          The purpose is to clarify material concerns, test the credibility of information and give clients a sound basis for their next
-          decision.
-        </p>
-      </div>
+      <p>
+        The purpose is to clarify material concerns, test the credibility of information and give clients a sound basis for their next
+        decision.
+      </p>
+      <p><a href="/about.html" class="link">Our history and approach</a></p>
     </div>
   </section>
 
   <!-- Services -->
-  <section class="container-page py-16 sm:py-20">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p class="eyebrow">What we do</p>
-        <h2 class="section-title mt-3">Our services</h2>
+  <section class="border-y border-line bg-paper">
+    <div class="container-page py-16 sm:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="section-title">Our services</h2>
+        <a href="/services.html" class="link">All services</a>
       </div>
-      <a href="/services.html" class="link">All services</a>
-    </div>
-    <ul class="mt-10 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-      {serviceSummaries.map((s, i) => (
-        <li class="bg-white">
-          <a href={s.href} class="group flex h-full flex-col p-7 transition-colors hover:bg-paper">
+      <!-- Five cards: the last (cyber intelligence, with AI-enabled fraud nested) spans two columns. -->
+      <ul class="mt-10 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        {cards.map((s, i) => (
+          <li class:list={['flex flex-col bg-white p-7', i === cards.length - 1 && 'sm:col-span-2 lg:col-span-2']}>
             <span class="font-serif text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="mt-3 text-xl font-semibold group-hover:text-accent-dark">{s.label}</h3>
-            <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-600">{s.text}</p>
-            <span class="mt-auto pt-5 text-sm font-semibold text-accent-dark">Read more <span aria-hidden="true">→</span></span>
-          </a>
-        </li>
-      ))}
-      <li class="bg-ink-900 text-white">
-        <a href="/services.html#ai-enabled-fraud-and-impersonation" class="group flex h-full flex-col p-7 transition-colors hover:bg-ink-800">
-          <span class="font-serif text-sm text-accent-light">Within cyber intelligence</span>
-          <h3 class="mt-3 text-xl font-semibold text-white">AI-enabled fraud and impersonation</h3>
-          <p class="mt-3 text-[0.9375rem] leading-relaxed text-white/75">
-            CCI helps clients identify and investigate suspected fraud involving AI-generated content, false identities and deceptive
-            communications. We examine the identities, claims and relationships behind suspicious approaches and assess inconsistencies
-            within their business context.
-          </p>
-          <span class="mt-auto pt-5 text-sm font-semibold text-accent-light">Read more <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-    </ul>
+            <h3 class="mt-3 text-xl font-semibold">
+              <a href={s.href} class="hover:text-accent-dark hover:underline hover:underline-offset-4">{s.label}</a>
+            </h3>
+            <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-600">
+              <span class="sr-only">Example: </span>“{s.example}”
+            </p>
+            {s.children && (
+              <ul class="mt-4 border-l-2 border-accent pl-4 text-sm">
+                {s.children.map((c) => (
+                  <li>
+                    <span class="text-ink-600">Includes </span>
+                    <a href={c.href} class="link">{c.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 
   <!-- CTA -->
@@ -102,8 +87,9 @@ const serviceSummaries = [
     <div class="container-page flex flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
       <div class="max-w-2xl">
         <h2 class="section-title text-white">Discuss an assignment</h2>
-        <p class="mt-4 text-lg leading-relaxed text-white/75">
-          Contact CCI to discuss the question you need to resolve, the parties involved and the scope of the proposed enquiry.
+        <p class="mt-4 text-lg leading-relaxed text-white/80">
+          Contact CCI with the country, the question you need answered and your deadline. Please leave out names, allegations and
+          documents until we agree a secure way to exchange information.
         </p>
       </div>
       <a href="/Contact.html" class="btn-primary shrink-0">Contact CCI</a>

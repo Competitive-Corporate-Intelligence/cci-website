@@ -30,7 +30,16 @@ const { street, postcode, city, country } = config.address;
     <nav aria-label="Services" class="md:col-span-4">
       <p class="eyebrow text-accent-light">Services</p>
       <ul class="mt-4 space-y-2 text-sm">
-        {services.map((item) => <li><a href={item.href} class="hover:text-white">{item.label}</a></li>)}
+        {services.map((item) => (
+          <li>
+            <a href={item.href} class="hover:text-white">{item.label}</a>
+            {item.children && (
+              <ul class="mt-2 space-y-2 border-l border-white/20 pl-3">
+                {item.children.map((child) => <li><a href={child.href} class="hover:text-white">{child.label}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
       </ul>
     </nav>
   </div>
@@ -45,6 +54,12 @@ const { street, postcode, city, country } = config.address;
         Website content provides general information about CCI's work. Advice on a specific matter requires a separate engagement.
         Past assignments do not guarantee future outcomes. See our
         <a href="/legal-notice.html" class="underline underline-offset-2 hover:text-white">Legal Notice</a>.
+      </p>
+      <p>
+        Accessibility: for help using the website or for another format, call
+        <a href={config.mobileHref} class="underline underline-offset-2 hover:text-white">{config.mobile}</a> or email
+        <a href={`mailto:${config.email}`} class="underline underline-offset-2 hover:text-white">{config.email}</a>. Tell us which page you
+        were using and what prevented access. Please omit confidential case details.
       </p>
       <p>© {year} {config.companyName} All rights reserved.</p>
     </div>

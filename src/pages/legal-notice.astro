@@ -5,15 +5,14 @@ import config from '../config.json';
 
 const sections = [
   { id: 'website-operator', title: 'Website operator' },
-  { id: 'website-information', title: 'Website information' },
-  { id: 'ai-disclosure', title: 'AI drafting and editing disclosure' },
-  { id: 'professional-engagements', title: 'Professional engagements' },
-  { id: 'scope-and-outcomes', title: 'Scope and outcomes' },
+  { id: 'website-information', title: 'Website information and professional engagements' },
+  { id: 'case-studies', title: 'Case studies' },
+  { id: 'ai-disclosure', title: 'AI disclosure' },
   { id: 'accuracy-and-availability', title: 'Website accuracy and availability' },
   { id: 'liability', title: 'Use of website information and liability' },
   { id: 'external-links', title: 'External links' },
   { id: 'rights', title: 'Rights in website content' },
-  { id: 'sensitive-enquiries', title: 'Sensitive enquiries' },
+  { id: 'initial-enquiries', title: 'Initial enquiries' },
 ];
 const { street, postcode, city, country } = config.address;
 ---
@@ -23,7 +22,7 @@ const { street, postcode, city, country } = config.address;
   description="CCI's website terms, AI drafting and editing disclosure, professional engagements, liability, intellectual property and external links."
  
 >
-  <PageHero slot="hero" eyebrow="Legal" title="Legal Notice" aiNotice={false} />
+  <PageHero slot="hero" eyebrow="Legal" title="Legal Notice" />
 
   <div class="container-page grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
     <aside class="lg:col-span-3">
@@ -51,45 +50,32 @@ const { street, postcode, city, country } = config.address;
       </section>
 
       <section id="website-information">
-        <h2>Website information</h2>
+        <span id="professional-engagements"></span><span id="scope-and-outcomes"></span>
+        <h2>Website information and professional engagements</h2>
         <p>
-          This website describes CCI's work and provides general information about corporate intelligence, due diligence and related
-          investigations. Its content is not advice for a particular transaction, dispute, investigation or security concern.
+          This website provides general information. It does not give legal, financial, investment or security advice for a specific matter.
+          Contacting CCI does not create a professional engagement. We agree the scope, deliverables and terms separately with each client.
+        </p>
+        <p>
+          We support clients and their advisers with factual research and analysis. We do not guarantee detection of every deception, the
+          authenticity of any recording or a particular outcome. Nothing in this notice alters an existing agreement or limits liability
+          where the law prohibits a limitation.
+        </p>
+      </section>
+
+      <section id="case-studies">
+        <h2>Case studies</h2>
+        <p>
+          These summaries describe selected past assignments. We have omitted or generalised details to reduce the risk of identification.
+          We distinguish third-party allegations from verified findings. Each outcome reflects the circumstances at the time.
         </p>
       </section>
 
       <section id="ai-disclosure" class="anchor-section border-l-2 border-accent bg-paper p-6 sm:p-8">
-        <h2>AI drafting and editing disclosure</h2>
+        <h2>AI disclosure</h2>
         <p>
-          ChatGPT, an artificial intelligence system developed by OpenAI, assisted with drafting, editing and organising the English text on
-          this website. The text includes AI-generated and AI-edited material.
-        </p>
-        <p>
-          AI assistance introduces a risk of factual inaccuracies, omissions and misleading or outdated wording. CCI retains responsibility
-          for selecting and publishing its website content and for addressing identified errors. Please
-          <a href="/Contact.html" class="link">contact CCI</a> if you identify an inaccuracy.
-        </p>
-        <p>
-          This disclosure concerns the preparation of the current website text and summaries. Historical publications retain their stated
-          authorship and original publication dates. It does not reduce CCI's responsibilities under applicable law or an existing client
-          agreement.
-        </p>
-      </section>
-
-      <section id="professional-engagements">
-        <h2>Professional engagements</h2>
-        <p>
-          Reading this website or sending an initial enquiry creates no professional engagement with CCI. A separate agreement sets out the
-          assignment's scope, deliverables and terms. This notice does not replace or amend existing client agreements.
-        </p>
-      </section>
-
-      <section id="scope-and-outcomes">
-        <h2>Scope and outcomes</h2>
-        <p>
-          Case studies describe selected past assignments and their circumstances. They do not predict the result of another assignment.
-          Service descriptions do not promise complete detection of fraud, including fraud involving artificial intelligence, or a particular
-          commercial, legal or security outcome.
+          CCI used ChatGPT by OpenAI to draft and edit parts of this website. CCI retains editorial responsibility. The original authorship
+          and dates of linked publications remain unchanged.
         </p>
       </section>
 
@@ -130,11 +116,12 @@ const { street, postcode, city, country } = config.address;
         </p>
       </section>
 
-      <section id="sensitive-enquiries">
-        <h2>Sensitive enquiries</h2>
+      <section id="initial-enquiries">
+        <span id="sensitive-enquiries"></span>
+        <h2>Initial enquiries</h2>
         <p>
-          Please provide a brief description of your enquiry when first contacting CCI. Agree an appropriate communication channel with us
-          before sending confidential documents or personal information relating to an investigation.
+          Tell us the country, the question you need answered and your deadline. Please omit third-party names, allegations and documents
+          until we agree on a secure way to exchange information.
         </p>
       </section>
     </div>

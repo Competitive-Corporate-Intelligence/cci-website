@@ -2,57 +2,49 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 
+// Wording per the 18 Dec 2026 review: identifying details removed or generalised.
+// Former case 05 (business environment and local partners) is omitted until a
+// specific question and resulting decision can be stated.
 const cases = [
   {
     id: 'banking-market-entry',
     tag: 'Banking · Market entry',
     title: 'Banking market entry and prospective partner assessment',
     paragraphs: [
-      'A bank from a German-speaking country sought to expand into European markets where it had no previous operations. It requested an assessment of local conditions, potential interference by public authorities or other interests, and the reputations of prospective business partners.',
+      'A bank sought to expand into European markets where it had no previous operations. It requested an assessment of local conditions, potential interference by public authorities or other interests, and the reputations of prospective business partners.',
       "CCI examined the business environment and assessed the parties under consideration. The research identified prospective partners suited to the bank's requirements and informed its assessment of the markets under review.",
     ],
     outcome: 'The bank used the findings to plan further activity in the selected markets.',
   },
   {
     id: 'property-investment',
-    tag: 'Property · Balkans',
+    tag: 'Property · Investment risk',
     title: 'Property investment and local business risks',
     paragraphs: [
-      'An international investor considered a substantial property investment in a Balkan country. The assignment examined the credibility of land offers, the local political and economic environment, and concerns about organised crime influence.',
-      "CCI's research identified risks surrounding attractive land offers and subsequent demands for intermediary services connected with permits and development. These additional obligations threatened the commercial viability of the proposed investment.",
+      'An international investor considered a substantial property investment in a Balkan country. The assignment examined the credibility of land offers and the local political and economic environment.',
+      'The review identified additional costs linked to permits and development.',
     ],
-    outcome:
-      'The client decided against the opportunity. Information obtained eight months later indicated similar difficulties among other investors in the area.',
+    outcome: 'The client decided against the investment.',
   },
   {
-    id: 'precious-metals-counterparty',
+    id: 'commodity-counterparty',
     tag: 'Transaction · Counterparty review',
-    title: 'Counterparty review in a precious-metals transaction',
+    title: 'Counterparty review before a commodity purchase',
     paragraphs: [
-      'A private client considered purchasing silver from a Russian company and requested a review of its reputation and the regulatory context surrounding the proposed transaction.',
-      'CCI identified changes in management, indications of financial difficulty and reports of problems affecting comparable transactions. The review raised concerns about advance payments and delivery, although it did not establish a direct connection between the events or prove a pattern of misconduct.',
+      "A private client considered a commodity purchase from a foreign supplier and requested a review of the supplier's reputation and the regulatory context of the transaction.",
+      'We identified concerns about advance payment and delivery. The review did not establish misconduct.',
     ],
-    outcome: 'The client reduced the proposed order. At the time of the original case report, the transaction remained incomplete.',
+    outcome: 'The buyer reduced the order.',
   },
   {
     id: 'gold-transaction',
     tag: 'Transaction · Due diligence',
     title: 'Gold transaction due diligence',
     paragraphs: [
-      'A client received an offer to purchase a substantial quantity of gold from an African supplier at an attractive price.',
-      "The proposed delivery in gold dust raised concerns about verifying weight and purity. The review also found complaints from other customers alleging delivery shortfalls of up to 40%. These were third-party allegations considered alongside the transaction's verification risks.",
+      'A supplier offered to sell gold to our client.',
+      'The proposed delivery method made weight and purity difficult to verify.',
     ],
-    outcome: 'After reviewing the findings, the client decided against proceeding.',
-  },
-  {
-    id: 'local-partner-assessment',
-    tag: 'Business environment · Local partners',
-    title: 'Business environment and local partner assessment',
-    paragraphs: [
-      'A client considering operations in a difficult business environment requested a risk assessment and assistance with meetings involving prospective local partners.',
-      'CCI examined the operating environment, the reliability of relevant contacts, possible conflicts of interest and concerns arising during the visit. The work also considered the handling of business information and risks affecting the proposed relationships.',
-    ],
-    outcome: 'The findings prompted the client to reconsider its approach to the market.',
+    outcome: 'The client declined.',
   },
 ];
 ---
@@ -63,8 +55,8 @@ const cases = [
 >
   <PageHero slot="hero" eyebrow="Selected case studies" title="Examples from previous assignments">
     <p>
-      The following summaries describe previous assignments. Client identities and identifying details remain undisclosed. The findings
-      and decisions relate to the circumstances at the time of each assignment.
+      These summaries describe selected past assignments. We have omitted or generalised details to reduce the risk of identification. We
+      distinguish third-party allegations from verified findings. Each outcome reflects the circumstances at the time.
     </p>
   </PageHero>
 
@@ -74,7 +66,7 @@ const cases = [
         <li id={c.id} class="anchor-section relative grid gap-6 border border-line bg-white p-7 sm:p-10 lg:grid-cols-12">
           <span class="anchor-marker absolute inset-y-0 left-0 w-1 bg-transparent transition-colors" aria-hidden="true"></span>
           <div class="lg:col-span-4">
-            <p class="font-serif text-4xl text-accent/70">{String(i + 1).padStart(2, '0')}</p>
+            <p class="font-serif text-4xl text-accent">{String(i + 1).padStart(2, '0')}</p>
             <p class="eyebrow mt-4 text-ink-600">{c.tag}</p>
           </div>
           <article class="lg:col-span-8">

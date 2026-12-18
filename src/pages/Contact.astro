@@ -56,8 +56,8 @@ const endpoint = config.appsScriptUrl;
         <div class="mt-5 border-l-2 border-accent bg-white px-5 py-4 text-[0.9375rem] leading-relaxed text-ink-700" id="form-guidance">
           <p class="font-semibold text-ink-900">Contact form guidance</p>
           <p class="mt-1">
-            Please provide a brief description of your enquiry. Contact us to agree an appropriate communication channel before sending
-            confidential documents or personal information relating to an investigation.
+            Tell us the country, the question you need answered and your deadline. Please omit third-party names, allegations and documents
+            until we agree on a secure way to exchange information.
           </p>
         </div>
 
@@ -89,20 +89,26 @@ const endpoint = config.appsScriptUrl;
             <label for="cf-message" class="block text-sm font-semibold text-ink-800">Message</label>
             <textarea id="cf-message" name="message" rows="7" class="field"></textarea>
           </div>
-          <!-- Honeypot field for basic spam filtering; hidden from people. -->
-          <div class="hidden" aria-hidden="true">
-            <label>Leave this field empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
-          </div>
+          {endpoint && (
+            <!-- Spam trap for the online form only (hidden from people; the server ignores
+                 submissions that fill it). Unusual name so browsers don't autofill it. -->
+            <div class="hidden" aria-hidden="true">
+              <label>Leave this field empty <input type="text" name="hp_ref" tabindex="-1" autocomplete="off" /></label>
+            </div>
+          )}
 
-          <p class="text-sm text-ink-600">
-            Information you send is used to respond to your enquiry. See our <a href="/privacy.html" class="link">privacy notice</a>.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-4">
-            <button type="submit" class="btn-primary">Send enquiry</button>
-            {!endpoint && (
-              <span class="text-sm text-ink-600">Opens your email application with the message prepared.</span>
-            )}
+          <div class="space-y-3">
+            <button type="submit" class="btn-primary" aria-describedby="submit-help">
+              {endpoint ? 'Send enquiry' : 'Open email draft'}
+            </button>
+            <p id="submit-help" class="text-sm text-ink-600">
+              {endpoint ? (
+                <>CCI receives your enquiry when you press the button.</>
+              ) : (
+                <>Send the draft from your email app. If no app opens, email <a href={`mailto:${config.email}`} class="link">{config.email}</a>.</>
+              )}
+              {' '}Read our <a href="/privacy.html" class="link">privacy notice</a> before sharing personal information.
+            </p>
           </div>
 
           <div id="form-status" role="status" aria-live="polite" class="hidden border px-5 py-4 text-[0.9375rem]"></div>
@@ -114,7 +120,7 @@ const endpoint = config.appsScriptUrl;
 
 <style>
   .field {
-    @apply mt-1.5 block w-full rounded-sm border border-line bg-white px-3.5 py-2.5 text-ink-900 shadow-sm transition-colors placeholder:text-ink-600/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
+    @apply mt-1.5 block w-full rounded-sm border border-ink-600 bg-white px-3.5 py-2.5 text-ink-900 shadow-sm transition-colors placeholder:text-ink-600/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
   }
 </style>
 
@@ -136,12 +142,6 @@ const endpoint = config.appsScriptUrl;
     if (!form.reportValidity()) return;
 
     const data = new FormData(form);
-    if (data.get('company')) {
-      // Honeypot filled in: most likely a bot. Pretend success, send nothing.
-      form.reset();
-      show('ok', 'Thank you. Your enquiry has been sent. CCI will reply to the email address you provided.');
-      return;
-    }
 
     const endpoint = form.dataset.endpoint;
     const email = form.dataset.email ?? '';
@@ -151,12 +151,13 @@ const endpoint = config.appsScriptUrl;
     const message = String(data.get('message') ?? '').trim();
 
     if (!endpoint) {
-      // No form service configured: hand the enquiry to the visitor's email application.
+      // No form service configured: open a draft in the visitor's email application.
+      // The form keeps its contents, so nothing is lost if no application opens.
       const body = `${message}\n\n—\nName: ${name}\nEmail: ${from}`;
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       show(
         'ok',
-        `Your email application should now open with the enquiry prepared. Please send it from there. If nothing opens, write to ${email}.`,
+        `Your email app should open with a draft. CCI receives it only when you send it from there. If no app opened, email ${email}; your text is still in the form.`,
       );
       return;
     }
@@ -169,7 +170,15 @@ const endpoint = config.appsScriptUrl;
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'submitContact', name, email: from, subject, message, page: location.pathname }),
+        body: JSON.stringify({
+          action: 'submitContact',
+          name,
+          email: from,
+          subject,
+          message,
+          page: location.pathname,
+          company: String(data.get('hp_ref') ?? ''), // spam trap; the server drops filled ones
+        }),
       });
       const result = await res.json();
       if (!result.ok) throw new Error(result.error || 'not saved');

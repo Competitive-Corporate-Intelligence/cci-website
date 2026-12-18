@@ -26,13 +26,24 @@ import { services } from '../data/nav';
             <li>
               <a
                 href={s.href.replace('/services.html', '')}
-                class:list={[
-                  '-ml-px block border-l border-transparent py-1.5 pl-4 text-ink-600 hover:border-accent hover:text-accent-dark',
-                  s.href.includes('ai-enabled') && 'pl-8',
-                ]}
+                class="-ml-px block border-l border-transparent py-1.5 pl-4 text-ink-600 hover:border-accent hover:text-accent-dark"
               >
                 {s.label}
               </a>
+              {s.children && (
+                <ul>
+                  {s.children.map((c) => (
+                    <li>
+                      <a
+                        href={c.href.replace('/services.html', '')}
+                        class="-ml-px flex gap-2 border-l border-transparent py-1.5 pl-8 text-ink-600 hover:border-accent hover:text-accent-dark"
+                      >
+                        <span aria-hidden="true">↳</span>{c.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ol>
@@ -112,14 +123,8 @@ import { services } from '../data/nav';
         <h2 class="section-title mt-2">Organisational intelligence audit</h2>
         <div class="body-copy mt-6 max-w-prose">
           <p>
-            An organisational intelligence audit examines how an organisation gathers, analyses and uses intelligence, and how management
-            oversees this activity.
+            We assess how teams collect and analyse information, what managers receive and where oversight falls short.
           </p>
-          <p>
-            The review addresses the suitability of the tools, staff capabilities and processes supporting the intelligence function. It
-            considers the relationship between the organisation's information requirements and the reports supplied to decision-makers.
-          </p>
-          <p>The audit focuses on weaknesses affecting the intelligence function and their implications for management oversight.</p>
         </div>
       </section>
 

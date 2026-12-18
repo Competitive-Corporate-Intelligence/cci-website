@@ -19,9 +19,9 @@ export default {
         paper: '#F6F5F1',
         line: '#E3E1DA',
         accent: {
-          DEFAULT: '#9A7B4F',
+          DEFAULT: '#7A5F3A', // 5.96:1 on white, 5.46:1 on paper
           light: '#C8AD82',
-          dark: '#7A5F3A',
+          dark: '#5F4A2D',
         },
       },
       fontFamily: {
