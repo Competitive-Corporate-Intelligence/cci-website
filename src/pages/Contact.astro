@@ -1,0 +1,184 @@
+---
+// File name keeps the original "Contact.html" spelling used by the previous site.
+// The lowercase /contact.html is redirected here by 404.astro.
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import config from '../config.json';
+
+const { street, postcode, city, country } = config.address;
+// Google Apps Script web app (apps-script/). Empty → fall back to the visitor's email app.
+const endpoint = config.appsScriptUrl;
+---
+
+<Layout
+  title="Contact CCI: Varna, Bulgaria"
+  description="Contact CCI – Competitive Corporate Intelligence Ltd., 7 Sofia Street, 9000 Varna, Bulgaria. Mobile: +359 878 806 495."
+>
+  <PageHero slot="hero" eyebrow="Contact" title="Contact CCI">
+    <p>
+      For enquiries about due diligence, corporate intelligence, litigation support or cyber intelligence, contact us using the details
+      below.
+    </p>
+    <p>A brief description of the matter, the relevant country and your intended timescale will help us understand the enquiry.</p>
+  </PageHero>
+
+  <div class="container-page grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
+    <!-- Company details -->
+    <section class="lg:col-span-5" aria-labelledby="company-details">
+      <h2 id="company-details" class="section-title">Company details</h2>
+      <address class="mt-6 space-y-1 text-lg not-italic leading-relaxed text-ink-800">
+        <p class="font-semibold">{config.companyName}</p>
+        <p>{street}</p>
+        <p>{postcode} {city}</p>
+        <p>{country}</p>
+      </address>
+      <dl class="mt-8 space-y-4 border-t border-line pt-6">
+        <div class="flex gap-3">
+          <dt class="w-20 shrink-0 eyebrow pt-1">Mobile</dt>
+          <dd><a href={config.mobileHref} class="link">{config.mobile}</a></dd>
+        </div>
+        <div class="flex gap-3">
+          <dt class="w-20 shrink-0 eyebrow pt-1">Email</dt>
+          <dd><a href={`mailto:${config.email}`} class="link">{config.email}</a></dd>
+        </div>
+        <div class="flex gap-3">
+          <dt class="w-20 shrink-0 eyebrow pt-1">Website</dt>
+          <dd><a href={config.url} class="link">{config.url}</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Contact form -->
+    <section class="lg:col-span-7" aria-labelledby="contact-form-title">
+      <div class="border border-line bg-paper p-6 sm:p-10">
+        <h2 id="contact-form-title" class="section-title">Contact form</h2>
+
+        <div class="mt-5 border-l-2 border-accent bg-white px-5 py-4 text-[0.9375rem] leading-relaxed text-ink-700" id="form-guidance">
+          <p class="font-semibold text-ink-900">Contact form guidance</p>
+          <p class="mt-1">
+            Please provide a brief description of your enquiry. Contact us to agree an appropriate communication channel before sending
+            confidential documents or personal information relating to an investigation.
+          </p>
+        </div>
+
+        <form
+          id="contact-form"
+          class="mt-8 space-y-5"
+          method="post"
+          action={`mailto:${config.email}`}
+          enctype="text/plain"
+          data-endpoint={endpoint}
+          data-email={config.email}
+          aria-describedby="form-guidance"
+        >
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="cf-name" class="block text-sm font-semibold text-ink-800">Your name (required)</label>
+              <input id="cf-name" name="name" type="text" required autocomplete="name" class="field" />
+            </div>
+            <div>
+              <label for="cf-email" class="block text-sm font-semibold text-ink-800">Email address (required)</label>
+              <input id="cf-email" name="email" type="email" required autocomplete="email" class="field" />
+            </div>
+          </div>
+          <div>
+            <label for="cf-subject" class="block text-sm font-semibold text-ink-800">Subject</label>
+            <input id="cf-subject" name="subject" type="text" class="field" />
+          </div>
+          <div>
+            <label for="cf-message" class="block text-sm font-semibold text-ink-800">Message</label>
+            <textarea id="cf-message" name="message" rows="7" class="field"></textarea>
+          </div>
+          <!-- Honeypot field for basic spam filtering; hidden from people. -->
+          <div class="hidden" aria-hidden="true">
+            <label>Leave this field empty <input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <p class="text-sm text-ink-600">
+            Information you send is used to respond to your enquiry. See our <a href="/privacy.html" class="link">privacy notice</a>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <button type="submit" class="btn-primary">Send enquiry</button>
+            {!endpoint && (
+              <span class="text-sm text-ink-600">Opens your email application with the message prepared.</span>
+            )}
+          </div>
+
+          <div id="form-status" role="status" aria-live="polite" class="hidden border px-5 py-4 text-[0.9375rem]"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .field {
+    @apply mt-1.5 block w-full rounded-sm border border-line bg-white px-3.5 py-2.5 text-ink-900 shadow-sm transition-colors placeholder:text-ink-600/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  function show(kind: 'ok' | 'error', text: string) {
+    if (!status) return;
+    status.textContent = text;
+    status.className =
+      'border px-5 py-4 text-[0.9375rem] ' +
+      (kind === 'ok' ? 'border-emerald-300 bg-emerald-50 text-emerald-900' : 'border-red-300 bg-red-50 text-red-900');
+    status.focus?.();
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    if (data.get('company')) {
+      // Honeypot filled in: most likely a bot. Pretend success, send nothing.
+      form.reset();
+      show('ok', 'Thank you. Your enquiry has been sent. CCI will reply to the email address you provided.');
+      return;
+    }
+
+    const endpoint = form.dataset.endpoint;
+    const email = form.dataset.email ?? '';
+    const name = String(data.get('name') ?? '').trim();
+    const from = String(data.get('email') ?? '').trim();
+    const subject = String(data.get('subject') ?? '').trim() || 'Website enquiry';
+    const message = String(data.get('message') ?? '').trim();
+
+    if (!endpoint) {
+      // No form service configured: hand the enquiry to the visitor's email application.
+      const body = `${message}\n\n—\nName: ${name}\nEmail: ${from}`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      show(
+        'ok',
+        `Your email application should now open with the enquiry prepared. Please send it from there. If nothing opens, write to ${email}.`,
+      );
+      return;
+    }
+
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+    try {
+      // Simple request (text/plain, no custom headers) so the browser sends no
+      // CORS preflight, which Apps Script cannot answer.
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'submitContact', name, email: from, subject, message, page: location.pathname }),
+      });
+      const result = await res.json();
+      if (!result.ok) throw new Error(result.error || 'not saved');
+      form.reset();
+      show('ok', 'Thank you. Your enquiry has been sent. CCI will reply to the email address you provided.');
+    } catch {
+      show('error', `Your enquiry could not be sent. Please try again or write to ${email}.`);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>

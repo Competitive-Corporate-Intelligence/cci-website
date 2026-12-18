@@ -1,0 +1,52 @@
+---
+import { nav, services } from '../data/nav';
+import config from '../config.json';
+
+const year = new Date().getFullYear();
+const { street, postcode, city, country } = config.address;
+---
+
+<footer class="bg-ink-900 text-white/75">
+  <div class="container-page grid gap-10 py-14 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <p class="font-semibold text-white">{config.companyName}</p>
+      <p class="mt-1">{config.tagline}</p>
+      <address class="mt-5 space-y-1 not-italic">
+        <p>{street}, {postcode} {city}, {country}</p>
+        <p>Mobile: <a href={config.mobileHref} class="text-white hover:text-accent-light">{config.mobile}</a></p>
+        <p>Email: <a href={`mailto:${config.email}`} class="text-white hover:text-accent-light">{config.email}</a></p>
+      </address>
+    </div>
+
+    <nav aria-label="Footer" class="md:col-span-3">
+      <p class="eyebrow text-accent-light">Navigation</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {nav.map((item) => <li><a href={item.href} class="hover:text-white">{item.label}</a></li>)}
+        <li><a href="/legal-notice.html" class="hover:text-white">Legal Notice</a></li>
+        <li><a href="/privacy.html" class="hover:text-white">Privacy notice</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Services" class="md:col-span-4">
+      <p class="eyebrow text-accent-light">Services</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {services.map((item) => <li><a href={item.href} class="hover:text-white">{item.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-page space-y-3 py-8 text-xs leading-relaxed text-white/60">
+      <p>
+        AI drafting and editing assistance: ChatGPT (OpenAI).
+        <a href="/legal-notice.html#ai-disclosure" class="underline underline-offset-2 hover:text-white">Read our AI disclosure</a>.
+      </p>
+      <p>
+        Website content provides general information about CCI's work. Advice on a specific matter requires a separate engagement.
+        Past assignments do not guarantee future outcomes. See our
+        <a href="/legal-notice.html" class="underline underline-offset-2 hover:text-white">Legal Notice</a>.
+      </p>
+      <p>© {year} {config.companyName} All rights reserved.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Layout title="Page not found – CCI" description="The requested page could not be found." noindex>
+  <PageHero slot="hero" eyebrow="404" title="Page not found" aiNotice={false}>
+    <p>The page you requested does not exist or has moved.</p>
+    <Fragment slot="actions">
+      <a href="/" class="btn-primary">Go to the home page</a>
+      <a href="/Contact.html" class="btn-ghost">Contact CCI</a>
+    </Fragment>
+  </PageHero>
+</Layout>
+
+<script is:inline>
+  // GitHub Pages serves this page for unknown URLs. Send visitors from old or
+  // differently-capitalised addresses (e.g. /contact.html → /Contact.html) to
+  // the right page.
+  (function () {
+    var map = {
+      '/contact': '/Contact.html',
+      '/contact.html': '/Contact.html',
+      '/contact-us.html': '/Contact.html',
+      '/thank-you.html': '/Contact.html',
+      '/knowledge-hub.html': '/publications.html',
+      '/knowledgehub.html': '/publications.html',
+      '/about': '/about.html',
+      '/services': '/services.html',
+      '/sectors': '/sectors.html',
+      '/case-studies': '/case-studies.html',
+      '/publications': '/publications.html',
+      '/legal-notice': '/legal-notice.html',
+      '/legal': '/legal-notice.html',
+      '/privacy': '/privacy.html',
+      '/index.html': '/',
+    };
+    var path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    var target = map[path];
+    if (!target && /^\/(about|services|sectors|case-studies|publications|legal-notice|privacy)\.html$/.test(path)) {
+      target = path;
+    }
+    if (target && target !== window.location.pathname) {
+      window.location.replace(target + window.location.hash);
+    }
+  })();
+</script>

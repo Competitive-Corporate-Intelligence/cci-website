@@ -1,0 +1,109 @@
+---
+// DRAFT privacy notice, written to match what this website actually does
+// (static hosting on GitHub Pages, no cookies, no analytics, self-hosted fonts,
+// contact form that posts to CCI's Google Apps Script backend when `appsScriptUrl`
+// is set, otherwise prepares an email in the visitor's own email application).
+// It must be reviewed by legal counsel before `privacyNoticeDraft` is set to false.
+// If a form service, analytics or other third-party tool is added, update this page.
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import config from '../config.json';
+
+const draft = config.privacyNoticeDraft;
+const usesFormService = Boolean(config.appsScriptUrl);
+const { street, postcode, city, country } = config.address;
+---
+
+<Layout
+  title="CCI Privacy Notice"
+  description="How CCI – Competitive Corporate Intelligence Ltd. handles personal information sent through this website."
+ 
+  noindex={draft}
+>
+  <PageHero slot="hero" eyebrow="Legal" title="Privacy notice" aiNotice={false} />
+
+  <div class="container-page py-16 sm:py-20">
+    {draft && (
+      <p class="mb-10 max-w-prose border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-900">
+        Draft – this notice is awaiting legal review.
+      </p>
+    )}
+
+    <div class="legal max-w-prose space-y-12">
+      <section>
+        <h2>Who is responsible</h2>
+        <p>
+          {config.companyName}, {street}, {postcode} {city}, {country}, is responsible for personal information sent to us through this
+          website. Contact: <a href={`mailto:${config.email}`} class="link">{config.email}</a>, mobile {config.mobile}.
+        </p>
+      </section>
+
+      <section>
+        <h2>Enquiries</h2>
+        {usesFormService ? (
+          <p>
+            When you use the contact form, your name, email address, subject and message are transmitted to a form-processing service that
+            forwards them to CCI by email.
+          </p>
+        ) : (
+          <p>
+            The contact form does not send information to CCI by itself. It prepares an email in your own email application, which you then
+            send to {config.email}. Information you send by email or telephone reaches CCI in the same way.
+          </p>
+        )}
+        <p>
+          We use this information to answer your enquiry and, where an assignment follows, to prepare it. The legal basis is our legitimate
+          interest in responding to enquiries and, where applicable, steps taken at your request before entering into a contract (Article
+          6(1)(f) and 6(1)(b) GDPR). We keep enquiry correspondence only for as long as needed for these purposes and to meet legal
+          obligations.
+        </p>
+        <p>
+          Please do not send confidential documents or personal information relating to an investigation before agreeing an appropriate
+          communication channel with us.
+        </p>
+      </section>
+
+      <section>
+        <h2>Website hosting</h2>
+        <p>
+          This website is hosted by GitHub Pages (GitHub, Inc.). When you visit it, the hosting provider processes technical data such as
+          your IP address and browser details to deliver the pages and protect the service. CCI does not receive these logs.
+        </p>
+      </section>
+
+      <section>
+        <h2>Cookies and measurement</h2>
+        <p>
+          This website does not set cookies and does not use analytics, advertising or tracking tools. Fonts and other resources are served
+          from the website itself.
+        </p>
+        <p>
+          The link to the original publication on the Publications page leads to the Internet Archive (web.archive.org), which applies its
+          own privacy practices.
+        </p>
+      </section>
+
+      <section>
+        <h2>Your rights</h2>
+        <p>
+          Subject to applicable law, you may request access to, correction or deletion of your personal information, restriction of its
+          processing, or object to its processing. To do so, contact <a href={`mailto:${config.email}`} class="link">{config.email}</a>. You
+          may also lodge a complaint with the Bulgarian Commission for Personal Data Protection (<a
+            href="https://www.cpdp.bg/"
+            class="link"
+            rel="noopener external">cpdp.bg</a
+          >) or the supervisory authority where you live.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .legal :global(h2) {
+    @apply font-serif text-2xl font-semibold text-ink-900;
+  }
+  .legal :global(p) {
+    @apply mt-4 text-[1.0625rem] leading-relaxed text-ink-700;
+  }
+</style>

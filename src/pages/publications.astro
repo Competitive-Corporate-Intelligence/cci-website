@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import config from '../config.json';
+---
+
+<Layout
+  title="CCI publications: Human and cyber intelligence"
+  description="Published perspectives on intelligence practice, human expertise and digital investigation, with original publication dates preserved."
+>
+  <PageHero slot="hero" eyebrow="Publications" title="Professional publications">
+    <p>
+      This section presents published work connected with intelligence practice and the relationship between human expertise and digital
+      investigation. Publication dates identify the original context of each contribution.
+    </p>
+  </PageHero>
+
+  <div class="container-page py-16 sm:py-20">
+    <article id="article1" class="grid gap-8 border-t-2 border-ink-900 pt-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">Article · 2014</p>
+      </div>
+      <div class="lg:col-span-8">
+        <h2 class="text-2xl font-semibold leading-snug sm:text-3xl">
+          The future is behind us? The human factor in cyber intelligence: Correlations between Cyber-HUMINT and Hackers’ Social
+          Engineering
+        </h2>
+        <p class="mt-3 text-ink-600">
+          By Amit Steinhart<br />
+          Originally published online on <time datetime="2014-03-31">31 March 2014</time>
+        </p>
+        <div class="body-copy mt-6 max-w-prose">
+          <p>
+            This article examines the relationship between human intelligence and cyber intelligence, with particular attention to social
+            engineering and human behaviour in online environments.
+          </p>
+          <p>
+            It questions the tendency to place technical expertise at the centre of intelligence gathering while giving less attention to
+            established human intelligence skills. The discussion calls for closer attention to the human element in collecting and
+            interpreting information from digital environments.
+          </p>
+        </div>
+        <p class="mt-8">
+          <a href={config.articleUrl} class="btn-outline" rel="noopener external" target="_blank">
+            Read the original article <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </p>
+        <p class="mt-3 text-sm text-ink-600">
+          The original publication page is no longer online; the link opens an archived copy held by the Internet Archive.
+        </p>
+      </div>
+    </article>
+  </div>
+</Layout>

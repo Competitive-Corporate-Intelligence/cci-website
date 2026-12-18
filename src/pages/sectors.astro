@@ -1,0 +1,142 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const sectors = [
+  { id: 'banking', title: 'Banking and finance' },
+  { id: 'insurance', title: 'Insurance' },
+  { id: 'energy', title: 'Energy' },
+  { id: 'law-firms', title: 'Law firms' },
+  { id: 'multinational-corporations', title: 'Multinational corporations' },
+  { id: 'property-investors', title: 'Property investors' },
+];
+---
+
+<Layout
+  title="CCI sectors: Banking, business and property intelligence"
+  description="Intelligence support for banking, insurance, energy, legal services, multinational businesses and property investment, with a focus on Eastern Europe."
+>
+  <PageHero slot="hero" eyebrow="Sectors" title="Sectors we support">
+    <nav aria-label="Sectors on this page" class="flex flex-wrap gap-2 pt-2">
+      {sectors.map((s) => (
+        <a href={`#${s.id}`} class="rounded-full border border-white/25 px-3.5 py-1.5 text-sm text-white/85 hover:border-white hover:text-white">
+          {s.title}
+        </a>
+      ))}
+    </nav>
+  </PageHero>
+
+  <div class="container-page divide-y divide-line">
+    <section id="banking" class="anchor-section grid gap-8 py-14 sm:py-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="font-serif text-accent">01 · Principal area of work</p>
+        <h2 class="section-title mt-2">Banking and finance</h2>
+      </div>
+      <div class="body-copy lg:col-span-8">
+        <p>
+          Due diligence for Swiss banking institutions in Eastern Europe is CCI's principal area of work. We help clients examine
+          prospective business relationships, local partners and investment-related risks through research into the parties involved and
+          their commercial environment.
+        </p>
+        <p>
+          Assignments address reputational concerns, suspected misrepresentation and discrepancies requiring further investigation.
+          Intelligence findings support the institution's internal risk assessment and decision-making.
+        </p>
+        <p>
+          Our <a href="/services.html#cyber-intelligence" class="link">cyber intelligence</a> work also supports enquiries into suspicious
+          instructions, impersonation and <a href="/services.html#ai-enabled-fraud-and-impersonation" class="link">AI-enabled deception</a>
+          affecting banking relationships. We examine the credibility of communications and the identities and relationships behind them.
+        </p>
+      </div>
+    </section>
+
+    <section id="insurance" class="anchor-section grid gap-8 py-14 sm:py-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="font-serif text-accent">02</p>
+        <h2 class="section-title mt-2">Insurance</h2>
+      </div>
+      <div class="body-copy lg:col-span-8">
+        <p>
+          CCI supports the investigation of suspected insurance fraud through research into relevant parties, events and supporting
+          information.
+        </p>
+        <p>
+          We examine inconsistencies and the circumstances surrounding disputed accounts. Where a concern involves suspected AI-generated or
+          manipulated content, we assess the accompanying claims and seek independent corroboration. Findings help the client determine
+          which issues require further investigation or referral to its legal advisers.
+        </p>
+      </div>
+    </section>
+
+    <section id="energy" class="anchor-section grid gap-8 py-14 sm:py-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="font-serif text-accent">03</p>
+        <h2 class="section-title mt-2">Energy</h2>
+      </div>
+      <div class="body-copy lg:col-span-8">
+        <p>
+          We provide intelligence concerning threats to energy businesses, their assets and their commercial operations. The work examines
+          relevant warning indicators, external actors and risks affecting infrastructure, supply chains or transport arrangements.
+        </p>
+        <p>
+          Human-source enquiries and digital research help place potential threats in context. Findings support the client's assessment of
+          the situation and decisions about protective measures.
+        </p>
+      </div>
+    </section>
+
+    <section id="law-firms" class="anchor-section grid gap-8 py-14 sm:py-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="font-serif text-accent">04</p>
+        <h2 class="section-title mt-2">Law firms</h2>
+      </div>
+      <div class="body-copy lg:col-span-8">
+        <p>
+          CCI provides investigative assistance to legal teams handling disputes and other matters requiring a clearer factual picture.
+        </p>
+        <p>
+          Our work includes background research, enquiries into relevant business relationships, the identification of potential witnesses
+          and the examination of disputed accounts. Where suspected impersonation or manipulated digital material affects a matter, we
+          investigate the underlying claims and circumstances.
+        </p>
+        <p>The resulting analysis supports counsel's assessment of the evidence and preparation for further enquiries or proceedings.</p>
+      </div>
+    </section>
+
+    <section id="multinational-corporations" class="anchor-section grid gap-8 py-14 sm:py-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="font-serif text-accent">05</p>
+        <h2 class="section-title mt-2">Multinational corporations</h2>
+      </div>
+      <div class="body-copy lg:col-span-8">
+        <p>
+          We assist companies assessing business partners, vendors, competitors and market conditions across borders. Assignments address
+          concerns about commercial reliability, information leakage, conflicting interests and the local environment surrounding a
+          business decision.
+        </p>
+        <p>
+          Our work also covers suspected digital deception affecting corporate relationships, including impersonation of executives or
+          suppliers and suspicious requests involving payments or confidential information.
+        </p>
+      </div>
+    </section>
+
+    <section id="property-investors" class="anchor-section grid gap-8 py-14 sm:py-16 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="font-serif text-accent">06</p>
+        <h2 class="section-title mt-2">Property investors</h2>
+      </div>
+      <div class="body-copy lg:col-span-8">
+        <p>
+          CCI supports property investment decisions through research into sellers, business partners, the history of the asset and the
+          surrounding commercial environment.
+        </p>
+        <p>
+          Our experience in Eastern Europe informs enquiries into local relationships, proposed transaction structures and risks affecting
+          the practical development of an investment. Findings complement the client's legal, financial and technical assessments and
+          identify questions requiring further investigation.
+        </p>
+      </div>
+    </section>
+  </div>
+</Layout>

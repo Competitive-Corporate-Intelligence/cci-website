@@ -1,0 +1,152 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+
+const profiles = [
+  {
+    id: 'simon-perry',
+    name: 'Simon Perry',
+    text: "Simon Perry's background spans intelligence management, organised crime investigations and international law enforcement cooperation. He served as the Israeli Police Attaché and Liaison Officer to the United States and Canada, and held senior responsibilities in intelligence, narcotics investigations and international operations. His academic work has included research and teaching in policing and homeland security at the Hebrew University of Jerusalem.",
+  },
+  {
+    id: 'steven-l-pomerantz',
+    name: 'Steven L. Pomerantz',
+    text: 'Steven L. Pomerantz served in the Federal Bureau of Investigation for twenty-seven years, retiring in 1995 as an Assistant Director. His responsibilities included leadership of the Criminal Justice Information Services Division and the Counter-Terrorism Section. His professional experience covers criminal investigations, intelligence liaison and cooperation between law enforcement organisations.',
+  },
+  {
+    id: 'hezi-leder',
+    name: 'Hezi Leder',
+    text: "Hezi Leder's career includes service as Head of Intelligence at the Israeli National Police Headquarters and as Police Attaché to the United States and Canada. His responsibilities covered intelligence management, investigations and international cooperation. Following his police career, he worked in business and competitive intelligence and helped establish a company in this field.",
+  },
+  {
+    id: 'amit-steinhart',
+    name: 'Amit Steinhart',
+    text: "Amit Steinhart's work at CCI has included research leadership and intelligence analysis since the company's foundation. His academic background includes teaching in the graduate programme in International Relations and Security Studies at Sofia University and research on democratic oversight of intelligence organisations. He also has experience in investment projects in Eastern Europe and research concerning human intelligence in cyberspace.",
+  },
+  {
+    id: 'oded-dardikman',
+    name: 'Oded Dardikman',
+    text: "Oded Dardikman's legal background includes Israeli property law, financial claims and infrastructure disputes. His experience covers negotiation and litigation, alongside legal practice connected with Zurich and Tel Aviv.",
+  },
+  {
+    id: 'yuval-cohen',
+    name: 'Yuval Cohen',
+    text: "Yuval Cohen is an information technology expert specialising in digital data collection and analysis. With a background in networking, internet technologies and information security, his work has ranged from security risk analysis to data warehouse and infrastructure projects.",
+  },
+  {
+    id: 'alexander-pelev',
+    name: 'Alexander Pelev',
+    text: "Alexander Pelev's professional background includes Bulgarian property and commercial law, corporate advisory work, mediation and arbitration. His experience also includes insolvency work, financial analysis and journalism. These activities have involved gathering, evaluating and organising information across legal and business contexts.",
+  },
+];
+
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .filter((p) => /^[A-Z]/.test(p) && !p.endsWith('.'))
+    .map((p) => p[0])
+    .join('');
+---
+
+<Layout
+  title="About CCI: Company history and professional background"
+  description="Founded in Zurich in 2009 and operating in Eastern Europe since 2012. Learn about CCI's history, approach and professional background."
+>
+  <PageHero slot="hero" eyebrow="About CCI" title="Our company">
+    <p>
+      CCI – Competitive Corporate Intelligence Ltd. was founded in Zurich, Switzerland, in 2009. The company was incorporated in Eastern
+      Europe in 2012 and has operated in the region since. Its current base is Varna, Bulgaria.
+    </p>
+  </PageHero>
+
+  <section class="container-page grid gap-10 py-16 sm:py-20 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <dl class="grid grid-cols-3 gap-4 border-t border-line pt-6 lg:grid-cols-1 lg:gap-6">
+        <div><dt class="eyebrow">Founded</dt><dd class="mt-1 font-serif text-2xl">Zurich, 2009</dd></div>
+        <div><dt class="eyebrow">Incorporated</dt><dd class="mt-1 font-serif text-2xl">Eastern Europe, 2012</dd></div>
+        <div><dt class="eyebrow">Based in</dt><dd class="mt-1 font-serif text-2xl">Varna, Bulgaria</dd></div>
+      </dl>
+    </div>
+    <div class="body-copy lg:col-span-8">
+      <p>
+        Our principal activity is due diligence for Swiss banking institutions in Eastern Europe. We also provide the corporate and
+        competitive intelligence services described on this website, supporting clients facing questions about business partners,
+        investments, disputes and digital risks.
+      </p>
+      <p>
+        Our work draws on experience in intelligence analysis, investigations, international law enforcement cooperation, legal practice
+        and information security. We apply this experience to commercial assignments through lawful research and investigative methods.
+      </p>
+    </div>
+  </section>
+
+  <section id="approach" class="border-y border-line bg-paper">
+    <div class="container-page grid gap-10 py-16 sm:py-20 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">How we work</p>
+        <h2 class="section-title mt-3">Our approach</h2>
+      </div>
+      <div class="body-copy lg:col-span-8">
+        <p>
+          An assignment starts with the client's question. We examine the available information, assess its reliability and investigate
+          gaps or inconsistencies relevant to the decision.
+        </p>
+        <p>
+          Our approach combines documentary research, digital investigation and human-source enquiries. Local business conditions and the
+          relationships between relevant parties form part of the assessment.
+        </p>
+        <p>
+          We distinguish established facts from allegations and analytical judgments. Unresolved questions remain visible in the findings.
+          Discretion, proportionate enquiries and careful handling of information guide the work.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="yoram-hessel" class="container-page py-16 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="eyebrow">In memoriam</p>
+        <h2 class="section-title mt-3">Yoram Hessel, co-founder</h2>
+      </div>
+      <div class="body-copy border-l-2 border-accent pl-6 lg:col-span-8">
+        <p>
+          The late Yoram Hessel was one of CCI's founders. He brought to the company three decades of intelligence experience, including
+          senior responsibilities for global operations, intelligence and international liaison in the Mossad. He retired from the service
+          in 2003. His career also included cooperation with the United States intelligence community and other international counterparts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="profiles" class="border-t border-line bg-paper">
+    <div class="container-page py-16 sm:py-20">
+      <p class="eyebrow">People</p>
+      <h2 class="section-title mt-3">Professional profiles</h2>
+      <p class="mt-4 max-w-prose text-lg text-ink-600">The profiles below summarise professional backgrounds associated with CCI.</p>
+
+      <nav aria-label="Profiles" class="mt-8 flex flex-wrap gap-2">
+        {profiles.map((p) => (
+          <a href={`#${p.id}`} class="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-ink-700 hover:border-accent hover:text-accent-dark">
+            {p.name}
+          </a>
+        ))}
+      </nav>
+
+      <ul class="mt-10 grid gap-6 md:grid-cols-2">
+        {profiles.map((p) => (
+          <li id={p.id} class="anchor-section relative border border-line bg-white p-7">
+            <span class="anchor-marker absolute inset-y-0 left-0 w-1 bg-transparent transition-colors" aria-hidden="true"></span>
+            <div class="flex items-center gap-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink-900 font-serif text-lg text-white" aria-hidden="true">
+                {initials(p.name)}
+              </span>
+              <h3 class="text-xl font-semibold">{p.name}</h3>
+            </div>
+            <p class="mt-4 leading-relaxed text-ink-700">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>

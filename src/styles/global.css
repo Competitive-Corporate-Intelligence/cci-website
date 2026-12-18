@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  h1, h2, h3 {
+    @apply font-serif text-ink-900;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+    outline-style: solid;
+  }
+  ::selection {
+    @apply bg-accent-light/40;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-sm px-5 py-3 text-sm font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-dark;
+  }
+  .btn-ghost {
+    @apply btn border border-white/30 text-white hover:border-white hover:bg-white/5;
+  }
+  .btn-outline {
+    @apply btn border border-ink-900 text-ink-900 hover:bg-ink-900 hover:text-white;
+  }
+  .link {
+    @apply font-medium text-accent-dark underline decoration-accent/40 underline-offset-4 hover:decoration-accent-dark;
+  }
+  .section-title {
+    @apply font-serif text-3xl font-semibold leading-tight sm:text-4xl;
+  }
+  .body-copy {
+    @apply space-y-4 text-[1.0625rem] leading-relaxed text-ink-700;
+  }
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:text-ink-900 focus:shadow;
+  }
+  /* Anchored sections: visible marker when reached from the menu. */
+  .anchor-section:target .anchor-marker {
+    @apply bg-accent;
+  }
+}

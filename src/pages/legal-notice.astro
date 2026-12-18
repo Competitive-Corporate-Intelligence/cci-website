@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import config from '../config.json';
+
+const sections = [
+  { id: 'website-operator', title: 'Website operator' },
+  { id: 'website-information', title: 'Website information' },
+  { id: 'ai-disclosure', title: 'AI drafting and editing disclosure' },
+  { id: 'professional-engagements', title: 'Professional engagements' },
+  { id: 'scope-and-outcomes', title: 'Scope and outcomes' },
+  { id: 'accuracy-and-availability', title: 'Website accuracy and availability' },
+  { id: 'liability', title: 'Use of website information and liability' },
+  { id: 'external-links', title: 'External links' },
+  { id: 'rights', title: 'Rights in website content' },
+  { id: 'sensitive-enquiries', title: 'Sensitive enquiries' },
+];
+const { street, postcode, city, country } = config.address;
+---
+
+<Layout
+  title="CCI Legal Notice: Website information and use"
+  description="CCI's website terms, AI drafting and editing disclosure, professional engagements, liability, intellectual property and external links."
+ 
+>
+  <PageHero slot="hero" eyebrow="Legal" title="Legal Notice" aiNotice={false} />
+
+  <div class="container-page grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
+    <aside class="lg:col-span-3">
+      <nav aria-label="Sections of this notice" class="lg:sticky lg:top-32">
+        <p class="eyebrow">Contents</p>
+        <ol class="mt-4 space-y-1 border-l border-line text-sm">
+          {sections.map((s) => (
+            <li><a href={`#${s.id}`} class="-ml-px block border-l border-transparent py-1.5 pl-4 text-ink-600 hover:border-accent hover:text-accent-dark">{s.title}</a></li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+
+    <div class="legal space-y-12 lg:col-span-9">
+      <section id="website-operator">
+        <h2>Website operator</h2>
+        <address class="not-italic">
+          <p>
+            {config.companyName}<br />
+            {street}, {postcode} {city}, {country}<br />
+            Mobile: <a href={config.mobileHref} class="link">{config.mobile}</a><br />
+            Website: <a href={config.url} class="link">{config.url}</a>
+          </p>
+        </address>
+      </section>
+
+      <section id="website-information">
+        <h2>Website information</h2>
+        <p>
+          This website describes CCI's work and provides general information about corporate intelligence, due diligence and related
+          investigations. Its content is not advice for a particular transaction, dispute, investigation or security concern.
+        </p>
+      </section>
+
+      <section id="ai-disclosure" class="anchor-section border-l-2 border-accent bg-paper p-6 sm:p-8">
+        <h2>AI drafting and editing disclosure</h2>
+        <p>
+          ChatGPT, an artificial intelligence system developed by OpenAI, assisted with drafting, editing and organising the English text on
+          this website. The text includes AI-generated and AI-edited material.
+        </p>
+        <p>
+          AI assistance introduces a risk of factual inaccuracies, omissions and misleading or outdated wording. CCI retains responsibility
+          for selecting and publishing its website content and for addressing identified errors. Please
+          <a href="/Contact.html" class="link">contact CCI</a> if you identify an inaccuracy.
+        </p>
+        <p>
+          This disclosure concerns the preparation of the current website text and summaries. Historical publications retain their stated
+          authorship and original publication dates. It does not reduce CCI's responsibilities under applicable law or an existing client
+          agreement.
+        </p>
+      </section>
+
+      <section id="professional-engagements">
+        <h2>Professional engagements</h2>
+        <p>
+          Reading this website or sending an initial enquiry creates no professional engagement with CCI. A separate agreement sets out the
+          assignment's scope, deliverables and terms. This notice does not replace or amend existing client agreements.
+        </p>
+      </section>
+
+      <section id="scope-and-outcomes">
+        <h2>Scope and outcomes</h2>
+        <p>
+          Case studies describe selected past assignments and their circumstances. They do not predict the result of another assignment.
+          Service descriptions do not promise complete detection of fraud, including fraud involving artificial intelligence, or a particular
+          commercial, legal or security outcome.
+        </p>
+      </section>
+
+      <section id="accuracy-and-availability">
+        <h2>Website accuracy and availability</h2>
+        <p>
+          CCI does not guarantee uninterrupted access or error-free website content. Information and links become outdated. Contact us for
+          clarification before relying on a statement about our services.
+        </p>
+      </section>
+
+      <section id="liability">
+        <h2>Use of website information and liability</h2>
+        <p>
+          Decisions about a particular matter require an assessment of its circumstances. Subject to the limits below, CCI accepts no
+          liability for loss arising from treating general website content as advice for a specific matter.
+        </p>
+        <p>
+          This notice leaves liability for fraud, deliberate misconduct and gross negligence unaffected. It also preserves all rights and
+          liabilities which applicable law prevents us from restricting. It does not reduce CCI's responsibilities under an existing client
+          agreement.
+        </p>
+      </section>
+
+      <section id="external-links">
+        <h2>External links</h2>
+        <p>
+          External links lead to material published by other organisations. CCI does not control their content or privacy practices.
+          Including a link does not imply endorsement.
+        </p>
+      </section>
+
+      <section id="rights">
+        <h2>Rights in website content</h2>
+        <p>
+          Text, images and other website material remain subject to the rights of their respective owners. Obtain permission from the
+          relevant rights holder before reusing protected material, except where applicable law permits the intended use.
+        </p>
+      </section>
+
+      <section id="sensitive-enquiries">
+        <h2>Sensitive enquiries</h2>
+        <p>
+          Please provide a brief description of your enquiry when first contacting CCI. Agree an appropriate communication channel with us
+          before sending confidential documents or personal information relating to an investigation.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .legal :global(h2) {
+    @apply font-serif text-2xl font-semibold text-ink-900;
+  }
+  .legal :global(p) {
+    @apply mt-4 max-w-prose text-[1.0625rem] leading-relaxed text-ink-700;
+  }
+</style>
